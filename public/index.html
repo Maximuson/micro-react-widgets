@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>React Widget System</title>
+  </head>
+  <body>
+    <div class="container" style="padding: 25px 50px">
+      <h1 style="text-align: center; font-size: 4rem">Widget Playground</h1>
+
+      <!-- Widgets can be attached anywhere -->
+      <div data-widget="counter-widget" style="margin-bottom: 10px"></div>
+
+      <button
+        style="padding: 5px 10px"
+        class="border"
+        id="lazy-viewer-load-btn"
+      >
+        Load and Mount "viewer-widget"
+      </button>
+      <div id="lazy-viewer-widget">
+        <p style="text-align: center">(check netowrk tab)</p>
+      </div>
+    </div>
+
+    <!-- Or you can use explicit selectors (if defined in widgets.json) -->
+    <!-- <div id="custom-widget"></div> -->
+    <script>
+      window.addEventListener("load", () => {
+        const loadViewBtn = document.getElementById("lazy-viewer-load-btn");
+
+        loadViewBtn.addEventListener(
+          "click",
+          () => {
+            window.loadWidget({
+              name: "viewer-widget",
+              selector: "#lazy-viewer-widget",
+            });
+
+            loadViewBtn.remove();
+          },
+          { once: true }
+        );
+      });
+    </script>
+  </body>
+</html>
