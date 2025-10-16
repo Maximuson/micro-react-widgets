@@ -1,14 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useSharedStore } from "@shared/useSharedStore";
 
 export default function ViewerWidget() {
-  // const count = useSharedStore((state) => state.context.count);
-
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    setCount(10);
-  }, []);
+  const count = useSharedStore((state) => state.context.count);
 
   return (
     <div className="border p-3">
