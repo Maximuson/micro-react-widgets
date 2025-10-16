@@ -30,6 +30,7 @@ async function prerenderWidgets() {
     const element = widgetPlaceholders[i];
     const $element = $(element);
     const widgetName = $element.attr("data-widget");
+    const widgetSsrTimeout = $element.attr("data-ssr-timeout") || 0;
 
     if (!widgetName) {
       console.warn("⚠️ Found widget placeholder without data-widget attribute");
@@ -40,7 +41,7 @@ async function prerenderWidgets() {
 
     try {
       // Render the widget to HTML
-      const renderedHtml = await renderWidget(widgetName);
+      const renderedHtml = await renderWidget(widgetName, widgetSsrTimeout);
 
       // Replace the placeholder with prerendered content
       // Keep the data-widget attribute for client-side hydration

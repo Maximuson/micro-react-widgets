@@ -1,4 +1,5 @@
 [
   { "name": "counter-widget" },
-  { "name": "viewer-widget" }
+  { "name": "viewer-widget" },
+  { "name": "random-joke-widget"}
 ]
