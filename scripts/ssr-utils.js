@@ -15,7 +15,6 @@ require("@babel/register")({
 const React = require("react");
 const { renderToString } = require("react-dom/server");
 const { JSDOM } = require("jsdom");
-const fs = require("fs");
 
 // Set up DOM environment for React SSR
 const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>", {
@@ -28,38 +27,14 @@ global.window = dom.window;
 global.document = dom.window.document;
 global.navigator = dom.window.navigator;
 
-// Mock useSelector hook from @xstate/store/react for SSR
-if (!global.useSelector) {
-  global.useSelector = (store, selector) => {
-    try {
-      return selector(store.getSnapshot());
-    } catch (e) {
-      return selector({ context: { count: 0 } });
-    }
-  };
+// Import the actual shared store using dynamic import since it's ES6
+// We need to handle this asynchronously, but we'll set it up synchronously for now
+try {
+  // The sharedStore.js file will set window.sharedStore when required through babel
+  require("../src/shared/sharedStore.js");
+} catch (error) {
+  console.warn("Could not import sharedStore.js directly:", error.message);
 }
-
-// Mock shared store for SSR
-global.window.sharedStore = {
-  send: () => {},
-  getSnapshot: () => ({ context: { count: 0 } }),
-};
-
-// Mock @xstate/store/react module before any imports
-const Module = require('module');
-const originalRequire = Module.prototype.require;
-
-Module.prototype.require = function(id) {
-  if (id === '@xstate/store/react') {
-    return {
-      useSelector: (store, selector) => {
-        const mockState = { context: { count: 1 } };
-        return selector ? selector(mockState) : mockState.context.count;
-      }
-    };
-  }
-  return originalRequire.apply(this, arguments);
-};
 
 /**
  * Render a widget component to HTML string

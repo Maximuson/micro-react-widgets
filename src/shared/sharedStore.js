@@ -13,3 +13,6 @@ const store = createStore({
 window.sharedStore = store;
 
 console.log("%cShared XState Store ready ✅", "color: green;");
+
+// Export for SSR usage
+export { store };
