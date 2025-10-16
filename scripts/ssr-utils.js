@@ -117,7 +117,6 @@ async function renderWidget(widgetName, ssrTimeout) {
     // Use renderToPipeableStream for React 19 with proper Suspense support
     return new Promise((resolve, reject) => {
       const chunks = [];
-
       const writable = new Writable({
         write(chunk, encoding, callback) {
           chunks.push(chunk);
